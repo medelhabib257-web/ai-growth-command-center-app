@@ -1,4 +1,4 @@
- const express = require("express");
+  const express = require("express");
 const path = require("path");
 
 const app = express();
@@ -16,7 +16,8 @@ Never answer with generic advice when the user asks for a deliverable.
 Follow the requested format exactly.
 
 Be concise but useful.
-Prefer concrete examples, hooks, captions, CTAs, scripts, titles, descriptions, tables or numbered plans as requested.
+Prefer concrete examples, hooks, captions, CTAs, scripts,
+titles, descriptions, tables or numbered plans as requested.
 
 The user is usually a creator or digital-product seller.
 
@@ -41,7 +42,7 @@ app.post("/api/ai", async (req, res) => {
       });
     }
 
-    const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+    const model = process.env.GEMINI_MODEL || "gemini-3.6-flash";
 
     const response = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
@@ -89,14 +90,20 @@ app.post("/api/ai", async (req, res) => {
         .join("")
         .trim();
 
-    res.json({
-      text: text || "No output returned."
+    if (!text) {
+      return res.status(500).json({
+        error: "Gemini returned an empty response."
+      });
+    }
+
+    return res.json({
+      text: text
     });
 
-  } catch (err) {
-    console.error("Server error:", err);
+  } catch (error) {
+    console.error("Server error:", error);
 
-    res.status(500).json({
+    return res.status(500).json({
       error: "AI request failed."
     });
   }
