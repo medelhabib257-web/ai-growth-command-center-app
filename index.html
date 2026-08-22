@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Growth Command Center™</title>
+<meta name="description" content="AI Growth Command Center — premium all-in-one content and growth workspace.">
+<style>
+:root{
+ --bg:#06060c;--bg2:#0b0a13;--panel:#10101a;--panel2:#141321;--line:#29243c;
+ --text:#f8f7ff;--muted:#9690a8;--accent:#9a4dff;--accent2:#c56bff;
+ --green:#42dfa0;--danger:#ff5d7d;--shadow:0 18px 55px #0009;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:
+radial-gradient(circle at 75% -10%,#32115e55,transparent 28%),radial-gradient(circle at 15% 20%,#1a0b3350,transparent 24%),var(--bg);
+color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;background:#08080fdd;border-right:1px solid var(--line);padding:22px 14px;overflow:auto;backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:10px;margin:3px 9px 30px}.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#6d1fff,#d65dff);box-shadow:0 0 35px #9b45ff66}.brand b{font-size:13px;letter-spacing:.7px}.brand small{display:block;color:#7d778e;font-size:9px;letter-spacing:1.6px;margin-top:3px}
+.nav-title{font-size:9px;color:#666078;letter-spacing:1.8px;margin:22px 11px 7px}.nav button{width:100%;border:0;background:transparent;color:#a8a2b7;text-align:left;padding:10px 11px;border-radius:9px;margin:2px 0;transition:.18s}.nav button:hover{background:#9a4dff12;color:#fff}.nav button.active{background:linear-gradient(90deg,#9a4dff1c,#9a4dff05);color:#fff;box-shadow:inset -2px 0 var(--accent)}
+.main{min-width:0}.topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#08080fd9;backdrop-filter:blur(18px);position:sticky;top:0;z-index:10}
+.search{width:min(440px,46%);background:#11101b;border:1px solid var(--line);color:#fff;border-radius:24px;padding:10px 16px;outline:0}.search:focus{border-color:#7540aa}.user{display:flex;gap:10px;align-items:center;color:#b6b0c4;font-size:12px}.avatar{width:33px;height:33px;border-radius:50%;background:linear-gradient(135deg,#a34cff,#e1a1ff);box-shadow:0 0 18px #a04bff44}
+.content{max-width:1500px;margin:auto;padding:28px}.screen{display:none}.screen.active{display:block}.hero{display:flex;align-items:end;justify-content:space-between;gap:20px}.hero h1{font-size:31px;line-height:1.15;margin:0 0 7px}.purple{color:#bc6aff}.muted{color:var(--muted)}.sub{font-size:13px}
+.command{margin-top:21px;padding:18px;border-radius:18px;border:1px solid #7b3dbb;background:linear-gradient(145deg,#171027,#0e0d17);box-shadow:0 0 45px #7b36ff16}.command textarea{width:100%;height:58px;border:0;outline:0;background:transparent;color:#fff;resize:none;font-size:15px}.row{display:flex;gap:8px;flex-wrap:wrap}.chip,.secondary,.primary{border-radius:10px;padding:9px 13px;border:1px solid #332d48;background:#151322;color:#c7c1d2}.primary{background:linear-gradient(135deg,#7628ff,#b85aff);border:0;color:#fff;font-weight:750;box-shadow:0 8px 24px #8b3cff25}.primary:hover{filter:brightness(1.08)}.chip:hover,.secondary:hover{border-color:#6f42a0;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}.card{background:linear-gradient(145deg,#11101c,#0b0b13);border:1px solid var(--line);border-radius:16px;padding:17px;min-height:145px;transition:.2s}.card.click{cursor:pointer}.card.click:hover{transform:translateY(-3px);border-color:#7141a0;box-shadow:var(--shadow)}.icon{width:39px;height:39px;border-radius:12px;background:#9a4dff1d;display:grid;place-items:center;font-size:20px;margin-bottom:13px}.card h3{margin:0 0 6px;font-size:14px}.card p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+.panel{margin-top:18px;background:linear-gradient(145deg,#0f0f19,#0a0a12);border:1px solid var(--line);border-radius:16px;padding:20px}.panel h2,.panel h3{margin:0 0 14px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:#11101c;border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{font-size:22px}.stat small{display:block;color:var(--muted);margin-top:5px}.bar{height:7px;background:#211d2f;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;width:78%;background:linear-gradient(90deg,#7628ff,#c36cff);border-radius:10px}
+.toolhead{display:flex;justify-content:space-between;align-items:end;gap:20px}.toolhead h1{margin:0 0 5px;font-size:28px}.tool{max-width:980px}.field{width:100%;background:#11101d;border:1px solid #2c2741;color:#fff;border-radius:10px;padding:12px;outline:0;margin:6px 0}.field:focus{border-color:#7d42ad}.textarea{min-height:130px;resize:vertical}.result{margin-top:14px;min-height:140px;white-space:pre-wrap;line-height:1.65;background:#08080f;border:1px solid #29243c;border-radius:12px;padding:16px;color:#ddd}.result-actions{display:flex;gap:7px;margin-top:9px}.mini{font-size:11px;color:#8f899f}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{min-height:83px;border:1px solid var(--line);border-radius:9px;background:#10101a;padding:8px}.day b{font-size:11px}.event{display:block;margin-top:8px;border-radius:6px;background:#7628ff22;color:#d6b0ff;padding:5px;font-size:10px}
+.table{width:100%;border-collapse:collapse}.table th,.table td{border-bottom:1px solid var(--line);padding:11px;text-align:left;font-size:12px}.table th{color:#8d879d;font-weight:500}.pill{display:inline-block;padding:4px 7px;border-radius:20px;background:#42dfa01b;color:#67e8b1;font-size:10px}
+.split{display:grid;grid-template-columns:1.35fr .65fr;gap:14px}.list{display:grid;gap:8px}.listitem{padding:12px;background:#10101a;border:1px solid var(--line);border-radius:10px;display:flex;justify-content:space-between;gap:10px}.listitem b{font-size:12px}.listitem small{color:var(--muted)}
+.toast{position:fixed;right:22px;bottom:22px;background:#171326;border:1px solid #7841b4;padding:12px 16px;border-radius:11px;display:none;z-index:50}
+.modal{position:fixed;inset:0;background:#0009;display:none;place-items:center;z-index:40;padding:20px}.modalbox{width:min(680px,100%);background:#11101c;border:1px solid #39304f;border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.app{grid-template-columns:215px 1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.app{display:block}.sidebar{display:none}.content{padding:18px}.topbar{padding:0 15px}.search{max-width:58%}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.calendar{grid-template-columns:repeat(2,1fr)}.hero{display:block}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo"></div><div><b>AI GROWTH</b><small>COMMAND CENTER™</small></div></div>
+ <div class="nav-title">WORKSPACE</div>
+ <div class="nav">
+  <button class="active" data-screen="dashboard">⌂ &nbsp; Dashboard</button>
+  <button data-screen="command">✦ &nbsp; AI Command</button>
+  <button data-screen="ideas">💡 &nbsp; Idea Lab</button>
+  <button data-screen="studio">✎ &nbsp; Content Studio</button>
+  <div class="nav-title">PUBLISHING</div>
+  <button data-screen="calendar">▦ &nbsp; Content Calendar</button>
+  <button data-screen="repurpose">♻ &nbsp; Repurpose Engine</button>
+  <button data-screen="pinterest">◉ &nbsp; Pinterest Studio</button>
+  <button data-screen="reels">▻ &nbsp; Reels / Shorts</button>
+  <div class="nav-title">BUSINESS</div>
+  <button data-screen="offer">◇ &nbsp; Offer Builder</button>
+  <button data-screen="analytics">▥ &nbsp; Analytics Hub</button>
+  <div class="nav-title">LIBRARY</div>
+  <button data-screen="library">▱ &nbsp; Content Library</button>
+  <button data-screen="settings">⚙ &nbsp; Settings</button>
+ </div>
+</aside>
+<main class="main">
+<header class="topbar"><input class="search" id="globalSearch" placeholder="⌕  Search tools, ideas, content..."><div class="user"><span>Creator</span><span class="pill">PRO</span><div class="avatar"></div></div></header>
+<div class="content">
+
+<section id="dashboard" class="screen active">
+ <div class="hero"><div><h1>Good evening, <span class="purple">Creator.</span> 👋</h1><div class="muted sub">Your entire content & growth system — in one place.</div></div><button class="primary" onclick="show('command')">Open AI Command →</button></div>
+ <div class="command"><textarea id="homePrompt" placeholder="Tell your AI workspace what you want to create..."></textarea><div class="row"><button class="chip" onclick="quick('Give me 10 content ideas for my niche')">10 ideas</button><button class="chip" onclick="quick('Write 10 scroll-stopping hooks')">10 hooks</button><button class="chip" onclick="quick('Create a 30-day content plan')">30-day plan</button><button class="chip" onclick="quick('Create a Pinterest content pack')">Pinterest pack</button><button class="primary" onclick="runHome()">Run AI →</button></div></div>
+ <div class="grid">
+  <div class="card click" onclick="show('ideas')"><div class="icon">💡</div><h3>IDEA LAB</h3><p>Generate strategic ideas around your niche, audience and goal.</p></div>
+  <div class="card click" onclick="show('studio')"><div class="icon">✦</div><h3>CONTENT STUDIO</h3><p>Build hooks, captions, CTAs and platform-ready posts.</p></div>
+  <div class="card click" onclick="show('calendar')"><div class="icon">▦</div><h3>CONTENT CALENDAR</h3><p>Turn strategy into a clear 30-day publishing system.</p></div>
+  <div class="card click" onclick="show('repurpose')"><div class="icon">♻</div><h3>REPURPOSE ENGINE</h3><p>Transform one strong idea into multiple content formats.</p></div>
+  <div class="card click" onclick="show('pinterest')"><div class="icon">◉</div><h3>PINTEREST STUDIO</h3><p>Create pin concepts, titles, descriptions and CTAs.</p></div>
+  <div class="card click" onclick="show('reels')"><div class="icon">▻</div><h3>REELS / SHORTS</h3><p>Build short-form hooks, scripts and shot structures.</p></div>
+  <div class="card click" onclick="show('offer')"><div class="icon">◇</div><h3>OFFER BUILDER</h3><p>Shape a digital product offer around a clear transformation.</p></div>
+  <div class="card click" onclick="show('analytics')"><div class="icon">▥</div><h3>ANALYTICS HUB</h3><p>Track content activity, clicks and growth signals.</p></div>
+ </div>
+ <div class="split">
+  <div class="panel"><h3>Performance Overview</h3><div class="stats"><div class="stat"><b>24</b><small>Content Created</small></div><div class="stat"><b>68</b><small>Ideas Generated</small></div><div class="stat"><b>12.4K</b><small>Engagement</small></div><div class="stat"><b>+43%</b><small>Growth</small></div></div></div>
+  <div class="panel"><h3>Weekly Progress</h3><div style="font-size:34px;font-weight:800;color:#bf6aff">78%</div><div class="bar"><i></i></div><div class="mini" style="margin-top:8px">12 of 15 planned tasks completed</div></div>
+ </div>
+</section>
+
+<section id="command" class="screen tool"><div class="toolhead"><div><h1>AI <span class="purple">Command</span></h1><div class="muted">Your central creation engine.</div></div></div><div class="panel"><textarea id="commandInput" class="field textarea" placeholder="Example: Create a 7-day launch plan for a digital product for busy creators..."></textarea><div class="row"><button class="chip" onclick="setVal('commandInput','Create 10 content ideas')">Ideas</button><button class="chip" onclick="setVal('commandInput','Write 10 hooks')">Hooks</button><button class="chip" onclick="setVal('commandInput','Build a launch plan')">Launch</button><button class="primary" onclick="aiGenerate()">Generate →</button></div><div id="commandOut" class="result">Your workspace output will appear here.</div><div class="result-actions"><button class="secondary" onclick="copyResult('commandOut')">Copy</button><button class="secondary" onclick="saveResult('commandOut')">Save</button></div></div></section>
+
+<section id="ideas" class="screen tool"><div class="toolhead"><div><h1>Idea <span class="purple">Lab</span></h1><div class="muted">Never run out of useful content angles.</div></div></div><div class="panel"><input id="ideaNiche" class="field" placeholder="Niche / business"><input id="ideaAudience" class="field" placeholder="Target audience"><select id="ideaGoal" class="field"><option>Grow audience</option><option>Generate sales</option><option>Build authority</option><option>Increase engagement</option></select><button class="primary" onclick="makeIdeas()">Generate 12 Ideas →</button><div id="ideasOut" class="result"></div><div class="result-actions"><button class="secondary" onclick="copyResult('ideasOut')">Copy</button><button class="secondary" onclick="saveResult('ideasOut')">Save</button></div></div></section>
+
+<section id="studio" class="screen tool"><div class="toolhead"><div><h1>Content <span class="purple">Studio</span></h1><div class="muted">Create conversion-focused content frameworks.</div></div></div><div class="panel"><input id="studioTopic" class="field" placeholder="Topic or offer"><select id="studioPlatform" class="field"><option>Instagram</option><option>LinkedIn</option><option>Facebook</option><option>Product page</option><option>Email</option></select><button class="primary" onclick="makeStudio()">Create Content →</button><div id="studioOut" class="result"></div><div class="result-actions"><button class="secondary" onclick="copyResult('studioOut')">Copy</button><button class="secondary" onclick="saveResult('studioOut')">Save</button></div></div></section>
+
+<section id="calendar" class="screen"><div class="toolhead"><div><h1>Content <span class="purple">Calendar</span></h1><div class="muted">A simple 30-day publishing system.</div></div><button class="primary" onclick="buildCalendar()">Generate Plan</button></div><div class="panel"><div id="calendarGrid" class="calendar"></div></div></section>
+
+<section id="repurpose" class="screen tool"><div class="toolhead"><div><h1>Repurpose <span class="purple">Engine</span></h1><div class="muted">One idea → an entire content ecosystem.</div></div></div><div class="panel"><textarea id="repInput" class="field textarea" placeholder="Paste your original post, idea, video transcript or newsletter..."></textarea><button class="primary" onclick="makeRepurpose()">Repurpose →</button><div id="repOut" class="result"></div><div class="result-actions"><button class="secondary" onclick="copyResult('repOut')">Copy</button><button class="secondary" onclick="saveResult('repOut')">Save</button></div></div></section>
+
+<section id="pinterest" class="screen tool"><div class="toolhead"><div><h1>Pinterest <span class="purple">Studio</span></h1><div class="muted">Build a complete Pin content pack.</div></div></div><div class="panel"><input id="pinProduct" class="field" placeholder="Product / topic"><input id="pinAudience" class="field" placeholder="Audience"><button class="primary" onclick="makePins()">Create 10-Pin Pack →</button><div id="pinOut" class="result"></div><div class="result-actions"><button class="secondary" onclick="copyResult('pinOut')">Copy</button><button class="secondary" onclick="saveResult('pinOut')">Save</button></div></div></section>
+
+<section id="reels" class="screen tool"><div class="toolhead"><div><h1>Reels / <span class="purple">Shorts</span></h1><div class="muted">Hooks, scripts and simple shot plans.</div></div></div><div class="panel"><input id="reelTopic" class="field" placeholder="Video topic"><select id="reelGoal" class="field"><option>Reach</option><option>Engagement</option><option>Sales</option><option>Authority</option></select><button class="primary" onclick="makeReel()">Generate Script →</button><div id="reelOut" class="result"></div><div class="result-actions"><button class="secondary" onclick="copyResult('reelOut')">Copy</button><button class="secondary" onclick="saveResult('reelOut')">Save</button></div></div></section>
+
+<section id="offer" class="screen tool"><div class="toolhead"><div><h1>Offer & Product <span class="purple">Builder</span></h1><div class="muted">Turn an idea into a clearer digital offer.</div></div></div><div class="panel"><input id="offerProduct" class="field" placeholder="What are you selling?"><input id="offerAudience" class="field" placeholder="Who is it for?"><input id="offerPrice" class="field" placeholder="Target price (optional)"><button class="primary" onclick="makeOffer()">Build Offer →</button><div id="offerOut" class="result"></div><div class="result-actions"><button class="secondary" onclick="copyResult('offerOut')">Copy</button><button class="secondary" onclick="saveResult('offerOut')">Save</button></div></div></section>
+
+<section id="analytics" class="screen"><div class="toolhead"><div><h1>Analytics <span class="purple">Hub</span></h1><div class="muted">A clean overview of activity and growth signals.</div></div></div><div class="grid"><div class="card"><h3>Reach</h3><p style="font-size:30px;color:#fff">28.4K</p><p>+18% this week</p></div><div class="card"><h3>Engagement</h3><p style="font-size:30px;color:#fff">12.4K</p><p>+35% this week</p></div><div class="card"><h3>Clicks</h3><p style="font-size:30px;color:#fff">1,842</p><p>+22% this week</p></div><div class="card"><h3>Growth</h3><p style="font-size:30px;color:#fff">+43%</p><p>vs last month</p></div></div><div class="panel"><h3>Recent Activity</h3><table class="table"><tr><th>Action</th><th>Tool</th><th>Status</th></tr><tr><td>Created 10 ideas</td><td>Idea Lab</td><td><span class="pill">Done</span></td></tr><tr><td>Built Pin pack</td><td>Pinterest Studio</td><td><span class="pill">Done</span></td></tr><tr><td>Saved content</td><td>Library</td><td><span class="pill">Done</span></td></tr></table></div></section>
+
+<section id="library" class="screen"><div class="toolhead"><div><h1>Content <span class="purple">Library</span></h1><div class="muted">Your saved outputs live here.</div></div></div><div class="panel"><div id="libraryList" class="list"></div></div></section>
+
+<section id="settings" class="screen"><div class="toolhead"><div><h1>Workspace <span class="purple">Settings</span></h1><div class="muted">Customize your local workspace.</div></div></div><div class="panel"><h3>Workspace Profile</h3><input id="profileName" class="field" placeholder="Creator name"><input id="profileNiche" class="field" placeholder="Default niche"><button class="primary" onclick="saveSettings()">Save Settings</button><p class="mini" style="margin-top:14px">This standalone build stores settings and saved content in your browser.</p></div></section>
+
+</div></main></div>
+<div id="toast" class="toast"></div>
+
+<script>
+const screens=[...document.querySelectorAll('.screen')];
+const buttons=[...document.querySelectorAll('.nav button')];
+let lastResult='';
+function show(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));buttons.forEach(b=>b.classList.toggle('active',b.dataset.screen===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='library')renderLibrary();}
+buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.screen)));
+function setVal(id,v){document.getElementById(id).value=v}
+function quick(v){setVal('homePrompt',v)}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',1800)}
+function output(id,t){lastResult=t;document.getElementById(id).textContent=t}
+function copyResult(id){navigator.clipboard?.writeText(document.getElementById(id).textContent);toast('Copied to clipboard.')}
+function saveResult(id){const t=document.getElementById(id).textContent;if(!t||t.startsWith('Your '))return toast('Generate something first.');let a=JSON.parse(localStorage.getItem('agcc_saved')||'[]');a.unshift({date:new Date().toLocaleString(),text:t});localStorage.setItem('agcc_saved',JSON.stringify(a.slice(0,30)));toast('Saved to your library.')}
+function renderLibrary(){let a=JSON.parse(localStorage.getItem('agcc_saved')||'[]');document.getElementById('libraryList').innerHTML=a.length?a.map((x,i)=>`<div class="listitem"><div><b>Saved Output #${a.length-i}</b><small>${x.date}</small></div><button class="secondary" onclick="copyText(${i})">Copy</button></div>`).join(''):'<div class="muted">Your saved content will appear here.</div>';window._saved=a}
+function copyText(i){navigator.clipboard?.writeText(window._saved[i].text);toast('Copied.')}
+function runHome(){let x=document.getElementById('homePrompt').value||'Create 10 content ideas';setVal('commandInput',x);show('command');aiGenerate()}
+async function aiGenerate(){
+ const x=document.getElementById('commandInput').value||'Create a complete 7-day content strategy for a digital product';
+ const out=document.getElementById('commandOut'); out.textContent='Thinking…';
+ try{
+   const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:x})});
+   const d=await r.json();
+   if(!r.ok) throw new Error(d.error||'AI request failed');
+   output('commandOut',d.text);
+ }catch(e){
+   out.textContent='AI CONNECTION ERROR\n\n'+e.message+'\n\nMake sure the server is running and OPENAI_API_KEY is configured.';
+ }
+}
+function makeIdeas(){let n=document.getElementById('ideaNiche').value||'your niche',a=document.getElementById('ideaAudience').value||'your audience',g=document.getElementById('ideaGoal').value;output('ideasOut',`12 CONTENT IDEAS — ${n.toUpperCase()}\nAudience: ${a}\nGoal: ${g}\n\n01. The biggest mistake your audience makes\n02. 3 things beginners should know first\n03. Myth vs reality\n04. A simple step-by-step framework\n05. Before / after transformation\n06. Behind the scenes: how you do it\n07. The question everyone keeps asking\n08. 5 quick wins they can use today\n09. A mini case study\n10. An unpopular opinion with proof\n11. A checklist they can save\n12. The fastest way to get started`)}
+function makeStudio(){let t=document.getElementById('studioTopic').value||'your topic',p=document.getElementById('studioPlatform').value;output('studioOut',`${p.toUpperCase()} CONTENT\n\nHOOK\nMost people make ${t} harder than it needs to be.\n\nVALUE\nHere is the simpler framework: start with the desired result, remove unnecessary steps, show one real example, and give the audience one action they can take today.\n\nCTA\nSave this for later — and send it to someone who needs a simpler approach.`)}
+function buildCalendar(){let c=document.getElementById('calendarGrid');c.innerHTML='';let types=['Education','Story','Tip','Proof','Offer','Behind scenes','Community'];for(let i=1;i<=30;i++){let d=document.createElement('div');d.className='day';d.innerHTML=`<b>${i}</b><span class="event">${types[(i-1)%types.length]}</span>`;c.appendChild(d)}}
+function makeRepurpose(){let x=document.getElementById('repInput').value||'Your original content';output('repOut',`REPURPOSE MAP\n\nORIGINAL\n${x}\n\n→ Short-form video script\n→ Carousel / document post\n→ LinkedIn / Facebook post\n→ Email angle\n→ Pinterest Pin concept\n→ Story sequence\n→ FAQ / objection post\n→ Lead magnet angle\n\nRULE: Keep the core idea consistent while changing the format and hook.`)}
+function makePins(){let p=document.getElementById('pinProduct').value||'your product',a=document.getElementById('pinAudience').value||'your audience';let lines=[];for(let i=1;i<=10;i++)lines.push(`PIN ${i}\nTITLE: ${p} — ${['The Simple System','What Nobody Tells You','A Better Way to Start','The Complete Guide','Save This Checklist','Stop Guessing, Start Creating','The Framework That Simplifies It','Your Step-by-Step Plan','The Smart Creator’s Toolkit','Ready to Get Started?'][i-1]}\nAUDIENCE: ${a}\nCTA: Discover the full system →`);output('pinOut',lines.join('\\n\\n'))}
+function makeReel(){let t=document.getElementById('reelTopic').value||'your topic',g=document.getElementById('reelGoal').value;output('reelOut',`REEL / SHORTS SCRIPT — GOAL: ${g.toUpperCase()}\n\n0–3s HOOK\n“If you are struggling with ${t}, watch this.”\n\n3–8s PROBLEM\nShow the common mistake and why it wastes time.\n\n8–22s SOLUTION\nGive 3 concise steps with visual examples.\n\n22–27s PROOF\nShow the result, before/after or quick example.\n\n27–30s CTA\n“Save this and try it today.”`)}
+function makeOffer(){let p=document.getElementById('offerProduct').value||'your digital product',a=document.getElementById('offerAudience').value||'your audience',price=document.getElementById('offerPrice').value||'premium';output('offerOut',`OFFER BLUEPRINT\n\nPRODUCT\n${p}\n\nIDEAL CUSTOMER\n${a}\n\nCORE PROMISE\nA clearer path from the customer’s current problem to a desirable result.\n\nVALUE STACK\n1. Core product\n2. Quick-start system\n3. Templates / tools\n4. Bonus resource\n5. Implementation checklist\n\nPOSITIONING\nMake the transformation, speed and convenience the hero — not the file count.\n\nTARGET PRICE\n${price}`)}
+function saveSettings(){localStorage.setItem('agcc_profile',JSON.stringify({name:document.getElementById('profileName').value,niche:document.getElementById('profileNiche').value}));toast('Settings saved.')}
+document.getElementById('globalSearch').addEventListener('input',e=>{let q=e.target.value.toLowerCase();buttons.forEach(b=>b.style.display=b.textContent.toLowerCase().includes(q)||!q?'block':'none')});
+window.addEventListener('load',()=>{buildCalendar();let p=JSON.parse(localStorage.getItem('agcc_profile')||'{}');document.getElementById('profileName').value=p.name||'';document.getElementById('profileNiche').value=p.niche||''});
+</script>
+</body></html>

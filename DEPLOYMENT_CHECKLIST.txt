@@ -1,0 +1,37 @@
+AI GROWTH COMMAND CENTER™ — FINAL READY BUILD
+
+WHAT IS READY
+- Premium responsive dashboard UI
+- AI Command UI
+- Idea Lab
+- Content Studio
+- 30-day Calendar
+- Repurpose Engine
+- Pinterest Studio (10-pin pack)
+- Reels / Shorts Studio
+- Offer Builder
+- Analytics UI
+- Content Library
+- Settings
+- Production-oriented API endpoint
+- Vercel deployment configuration
+- Server-side API key architecture
+- Environment-variable configuration
+
+PERSONAL ITEMS YOU MUST PROVIDE
+1. Your OpenAI API key
+2. Your hosting account (e.g. Vercel)
+3. Your chosen domain, if you want a custom domain
+4. Your payment provider account if/when subscriptions are enabled
+
+DEPLOYMENT
+1. Upload/import this project into your Vercel account.
+2. Add OPENAI_API_KEY in Project Settings → Environment Variables.
+3. Add OPENAI_MODEL with a model available in your account.
+4. Deploy.
+5. Test /api/ai through the product UI.
+
+IMPORTANT
+The package is ready as a deployable application codebase, but external accounts,
+billing credentials, domain ownership and API keys cannot be created on your behalf.
+Do not place API keys in index.html or other browser-side files.
